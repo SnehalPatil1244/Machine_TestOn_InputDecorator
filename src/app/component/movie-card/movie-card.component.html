@@ -1,0 +1,33 @@
+<div class="card">
+    <figure class="moviecard">
+        <img src="https://image.tmdb.org/t/p/w500/{{MovieData.backdrop_path || MovieData.poster_path}}">
+        <figcaption>
+            <div class="titleInfo">
+                <div class="row">
+                    <div class="col-10">
+                        <h4 class=" m-0 MovieTitle">
+                            {{MovieData.title || MovieData.original_title}}
+                        </h4>
+                    </div>
+                    <div class="col-2">
+                        <h4 class="m-0">
+                            <span class="badge"
+                            [ngClass]="{
+                                'bg-success': MovieData.vote_average >= 7,
+                                'bg-warning': MovieData.vote_average >= 5 && MovieData.vote_average < 7,
+                                'bg-danger': MovieData.vote_average < 5
+                            }"
+                            >{{MovieData.vote_average}}</span>
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </figcaption>
+        <div class="overview">
+            <p class="mb-0">
+                {{MovieData.overview}}
+
+            </p>
+        </div>
+    </figure>
+</div>

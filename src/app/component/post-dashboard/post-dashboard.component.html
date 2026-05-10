@@ -1,0 +1,6 @@
+
+<div class="row mt-5" *ngIf="PostArr.length > 0">
+    <div class="col-md-4" *ngFor=" let post of PostArr">
+        <app-post-card [PostData]="post"></app-post-card>
+    </div>
+</div>

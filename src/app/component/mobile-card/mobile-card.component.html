@@ -1,0 +1,60 @@
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card-body" [ngClass]="{
+  noproaval : !MobileData.isAvailable}">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="img-container mb-4">
+                        <img 
+                        *ngIf="MobileData.image; else noimg" 
+                        [src]="MobileData.image" [alt]="MobileData.name"
+                            [title]="MobileData.name" class="w-100">
+                        <ng-template #noimg>
+                            <p class="noImg">No Image</p>
+                        </ng-template>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button [disabled]="!MobileData.isAvailable" class="btn btn-outline-warning">Add To
+                            Cart</button>
+                        <button [disabled]="!MobileData.isAvailable" class="btn btn-outline-primary">Buy Now</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h3>{{MobileData.name}}
+                        <small class="badge" [ngClass]="{
+                        'badge-success' : MobileData.rating >=4,
+                        'badge-warning' : MobileData.rating >= 3 && MobileData.rating < 4,
+                        'badge-danger' : MobileData.rating < 3
+                    }">{{MobileData.rating}}</small>
+                    </h3>
+                    <h5>Fetatures</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item" *ngFor="let feature of MobileData.features">
+                            {{feature}}
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2">
+                    <h3 class="font-weight-bold">
+                        {{MobileData.price - (MobileData.price * .15) | currency : 'INR'}}
+                        <br>
+                        <small>
+                            <del>
+                                {{MobileData.price | currency : 'INR'}}
+                            </del>
+                        </small>
+                    </h3>
+
+                    <strong class="text-success" *ngIf="MobileData.noOfItems < 10">
+                        Only {{MobileData.noOfItems}} Left !!!
+                    </strong>
+                </div>
+            </div>
+            <p class="text-danger isNotAvailable" *ngIf="!MobileData.isAvailable">
+                Product Is Not Available
+            </p>
+        </div>
+    </div>
+</div>

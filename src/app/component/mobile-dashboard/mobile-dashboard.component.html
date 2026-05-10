@@ -1,0 +1,5 @@
+<div class="row" *ngIf="MobileArr.length > 0">
+    <div class="col-12" *ngFor=" let mobile of MobileArr">
+        <app-mobile-card [MobileData]="mobile"></app-mobile-card>
+    </div>
+</div>
